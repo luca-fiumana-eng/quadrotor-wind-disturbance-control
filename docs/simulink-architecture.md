@@ -26,7 +26,11 @@ flowchart LR
 
 The supplied presentation capture shows the main continuous plant, wind force and moment blocks, state feedback, and output signals:
 
-![Cropped thesis figure showing the drone and thrust-force vectors](images/thrust_vector_geometry.png)
+<p align="center">
+  <img src="images/thrust_vector_geometry.png"
+       alt="Drone e vettori delle forze"
+       width="800">
+</p>
 
 Source model: [reale_tot_continuos.mdl](../models/simulink/reale_tot_continuos.mdl). The capture is from slide 15 of the supplied presentation; labels and block layout are preserved from the source image.
 
@@ -58,7 +62,11 @@ This is a rotor response approximation. It does not model motor electrical dynam
 
 This crop isolates the aircraft and force vectors from the supplied thesis figure; the surrounding Word interface, page text, and caption are removed.
 
-![Cropped thesis figure showing the drone and thrust-force vectors](images/thrust_vector_geometry.png)
+<p align="center">
+  <img src="images/thrust_vector_geometry.png"
+       alt="Drone e vettori delle forze"
+       width="800">
+</p>
 
 The thesis combines the horizontal thrust demand for the selected flight condition with the weight component:
 
