@@ -26,7 +26,7 @@ flowchart LR
 
 The supplied presentation capture shows the main continuous plant, wind force and moment blocks, state feedback, and output signals:
 
-![Original Simulink continuous model screenshot from the thesis presentation](images/simulink_continuous_model.png)
+![Cropped thesis figure showing the drone and thrust-force vectors](images/thrust_vector_geometry.png)
 
 Source model: [reale_tot_continuos.mdl](../models/simulink/reale_tot_continuos.mdl). The capture is from slide 15 of the supplied presentation; labels and block layout are preserved from the source image.
 
