@@ -1,0 +1,15 @@
+# MATLAB and Simulink generated files
+*.asv
+*.autosave
+*.slxc
+slprj/
+*_ert_rtw/
+*_grt_rtw/
+
+# Operating-system/editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
