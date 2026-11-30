@@ -135,7 +135,7 @@ The scripts interpolate APC 10×4.7 propeller data over 2,000–20,000 rpm. Near
 
 At hover, each rotor supplies $T_0=mg/4$. MATLAB obtains the corresponding $\Omega_0$ by interpolating the propeller table, then computes the local input matrix from the derivatives of thrust and torque with respect to rotor speed.
 
-In straight flight, the thesis calculates total trim thrust from the horizontal thrust demand as $F_{T,0}=\sqrt{F_{T,n}^{2}+(mg)^2}$, then distributes it across the four rotors. The [cropped force-vector figure](docs/images/thrust_vector_geometry.png) isolates the aircraft and force diagram from the supplied thesis image.
+In straight flight, the thesis calculates total trim thrust from the horizontal thrust demand as $F_{T,0}=\sqrt{F_{T,n}^{2}+(mg)^2}$, then distributes it across the four rotors. The [force-vector figure](docs/images/thrust_vector_geometry.png) isolates the aircraft and force diagram from the supplied thesis image.
 
 ## LQR synthesis and disturbance rejection
 
