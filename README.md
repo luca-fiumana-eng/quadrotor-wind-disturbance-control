@@ -6,7 +6,7 @@ Technical archive of the four-rotor controller developed for wind-disturbance co
 
 The academic baseline is a symmetric four-rotor quadcopter. The thesis develops a six-degree-of-freedom rigid-body model, linearizes it around hover and straight flight, and designs an LQR controller with position-error integral states and wind-disturbance compensation. The thesis is authored by Luca Fiumana and lists Prof. Matteo Zanzi as supervisor; the official University of Bologna record is available at [AMS AlmaDL](https://amslaurea.unibo.it/id/eprint/7013/).
 
-For Drake, the same controller logic was retained and the vehicle parameters were changed to match the aircraft, including mass, inertia and attitude/reference configuration. The first Drake prototype used four rotors. The airframe also allows an optional coaxial eight-rotor arrangement for specific payload or mission requirements; that arrangement is outside the four-rotor controller model archived here.
+For Drake, only the vehicle-specific parameters were adapted to its characteristics (including mass, inertia tensor, geometry and attitude/reference configuration); the controller architecture, equations and control logic remained identical to those developed for the symmetric four-rotor quadcopter. The first Drake prototype used four rotors. The airframe also allows an optional coaxial eight-rotor arrangement for specific payload or mission requirements; that arrangement is outside the four-rotor controller model archived here.
 
 The supplied Simulink package is the symmetric four-rotor baseline. It does not contain a separate numerical Drake parameter file. The Drake adaptation is recorded here as project history; the exact Drake parameter set can be added when its source values are available.
 
@@ -32,6 +32,10 @@ The baseline assumes the body axes pass through the center of mass and align wit
 The plant uses the body rates `p, q, r`, Euler angles `φ, θ, ψ`, body-frame translational velocities `u, v, w`, and NED position `N, E, D`. The controller is based on state-space linearizations of the nonlinear rigid-body model. The LQR gain is computed from the Riccati solution; the extended model includes integrals of position error to remove steady-state position offset under constant disturbances. The model also includes aerodynamic wind loads and first-order rotor response.
 
 See [the model equations](docs/model.md), [the controller design](docs/controller.md), and [the Drake adaptation note](docs/drake-adaptation.md).
+
+## Historical results
+
+Selected Simulink Scope screenshots from the thesis presentation are indexed in [the historical figure catalog](results/figures/README.md). They are preserved as historical source figures; the repository does not claim new or independently reproduced simulation results. No raw `.mat` simulation logs were supplied.
 
 ## Repository contents
 

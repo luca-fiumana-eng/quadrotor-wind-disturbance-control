@@ -1,6 +1,6 @@
 # Application of the Controller to Drake
 
-The controller was first developed for a symmetric four-rotor quadcopter. For Drake, the same control logic was retained; the vehicle parameters were changed to match Drake's characteristics, including mass, inertia tensor, and attitude/reference configuration.
+The controller was first developed for a symmetric four-rotor quadcopter. For Drake, only the vehicle-specific parameters were adapted to the aircraft's characteristics (including mass, inertia tensor, geometry, and attitude/reference configuration). The controller architecture, equations, and control logic remained identical to the thesis design.
 
 The first Drake prototype used four rotors. Drake can also be configured with eight coaxial counter-rotating rotors for particular requirements. The Simulink models in this repository are the symmetric four-rotor baseline; they do not implement or validate the optional eight-rotor configuration.
 
