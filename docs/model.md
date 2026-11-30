@@ -32,7 +32,7 @@ With the Euler-angle convention used by the MATLAB model, the body angular rates
 \end{bmatrix}\omega.
 ```
 
-Position kinematics are `\dot r_N = R_{BN} v_B`, where `R_{BN}` maps body-frame vectors into NED. `R_{NB}=R_{BN}^T` maps NED vectors into body axes.
+Position kinematics are $\dot{\mathbf r}_N = R_{BN}\mathbf v_B$, where $R_{BN}$ maps body-frame vectors into NED. Its transpose, $R_{NB}=R_{BN}^{\mathsf T}$, maps NED vectors into body axes.
 
 ## Newton–Euler dynamics
 
