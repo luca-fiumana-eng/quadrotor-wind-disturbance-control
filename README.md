@@ -37,27 +37,27 @@ See [the model equations](docs/model.md), [the controller design](docs/controlle
 
 The state vector contains 12 rigid-body states:
 
-$$
+```math
 \mathbf{x}
 =
 \begin{bmatrix}
 \phi & \theta & \psi & p & q & r & u & v & w & N & E & D
 \end{bmatrix}^{\mathsf T}.
-$$
+```
 
 Here, $B$ is the body frame and NED is the North-East-Down navigation frame. Body rates map to Euler-angle rates as follows:
 
-$$
+```math
 \begin{aligned}
 \dot{\phi} &= p + q\sin\phi\tan\theta + r\cos\phi\tan\theta,\\
 \dot{\theta} &= q\cos\phi-r\sin\phi,\\
 \dot{\psi} &= \frac{q\sin\phi+r\cos\phi}{\cos\theta}.
 \end{aligned}
-$$
+```
 
 The position kinematics in the thesis are
 
-$$
+```math
 \begin{bmatrix}
 \dot{N}\\
 \dot{E}\\
@@ -78,11 +78,11 @@ $$
 \begin{bmatrix}
 u\\v\\w
 \end{bmatrix}.
-$$
+```
 
 With NED positive down and body axes aligned with the principal inertia axes, the translational equations are
 
-$$
+```math
 m
 \begin{bmatrix}
 \dot{u}\\\dot{v}\\\dot{w}
@@ -103,17 +103,17 @@ g\cos\phi\cos\theta
 \end{bmatrix}
 +
 \mathbf{F}_{B},
-$$
+```
 
 where $\mathbf{F}_B$ combines rotor thrust, aerodynamic force, and wind-disturbance force in body axes. The rotational equations are
 
-$$
+```math
 \begin{aligned}
 \dot{p} &= \frac{I_{yy}-I_{zz}}{I_{xx}}qr+\frac{\tau_x}{I_{xx}},\\
 \dot{q} &= \frac{I_{zz}-I_{xx}}{I_{yy}}rp+\frac{\tau_y}{I_{yy}},\\
 \dot{r} &= \frac{I_{xx}-I_{yy}}{I_{zz}}pq+\frac{\tau_z}{I_{zz}}.
 \end{aligned}
-$$
+```
 
 The body thrust convention is $\mathbf{F}_{T}^{B}=[0,0,-\sum_i T_i]^{\mathsf T}$. Full frame definitions and model assumptions are in [the plant model note](docs/model.md).
 
@@ -121,7 +121,7 @@ The body thrust convention is $\mathbf{F}_{T}^{B}=[0,0,-\sum_i T_i]^{\mathsf T}$
 
 The scripts interpolate APC 10×4.7 propeller data over 2,000–20,000 rpm. Near hover, the local approximation is $T_i\approx K_T\Omega_i^2$ and $Q_i\approx K_Q\Omega_i^2$. With arm length $d$ and rotor angle $\alpha$, the four-rotor force and moment mix is
 
-$$
+```math
 \begin{aligned}
 \mathbf{F}_{T}^{B} &=
 \begin{bmatrix}
@@ -131,46 +131,48 @@ $$
 \tau_y &= d\cos\alpha\,(T_1+T_2-T_3-T_4),\\
 \tau_z &= -Q_1+Q_2-Q_3+Q_4.
 \end{aligned}
-$$
+```
 
 At hover, each rotor supplies $T_0=mg/4$. MATLAB obtains the corresponding $\Omega_0$ by interpolating the propeller table, then computes the local input matrix from the derivatives of thrust and torque with respect to rotor speed.
+
+In straight flight, the thesis calculates total trim thrust from the horizontal thrust demand as $F_{T,0}=\sqrt{F_{T,n}^{2}+(mg)^2}$, then distributes it across the four rotors. The [cropped force-vector figure](docs/images/thrust_vector_geometry.png) isolates the aircraft and force diagram from the supplied thesis image.
 
 ## LQR synthesis and disturbance rejection
 
 At each selected trim condition, the nonlinear model is linearized in perturbation variables:
 
-$$
+```math
 \delta\dot{\mathbf{x}}
 =A\,\delta\mathbf{x}+B\,\delta\mathbf{u}+E\,\mathbf{d},
 \qquad
 \delta\mathbf{x}=\mathbf{x}-\mathbf{x}_0,\quad
 \delta\mathbf{u}=\mathbf{u}-\mathbf{u}_0.
-$$
+```
 
 The continuous-time LQR minimizes
 
-$$
+```math
 J=\int_{0}^{\infty}
 \left(
 \delta\mathbf{x}^{\mathsf T}Q\delta\mathbf{x}
 +
 \delta\mathbf{u}^{\mathsf T}R\delta\mathbf{u}
 \right)\,dt.
-$$
+```
 
 The gain follows from the stabilizing algebraic Riccati solution:
 
-$$
+```math
 \begin{aligned}
 A^{\mathsf T}P+PA-PBR^{-1}B^{\mathsf T}P+Q &= 0,\\
 K &= R^{-1}B^{\mathsf T}P,\\
 \delta\mathbf{u} &= -K\,\delta\mathbf{x}.
 \end{aligned}
-$$
+```
 
 For constant wind force and moment, the thesis uses disturbance channels with $\dot{\mathbf d}=0$. The position-integral augmentation is
 
-$$
+```math
 \dot{\mathbf{z}}_I
 =
 \mathbf{r}_{\mathrm{ref}}-
@@ -178,7 +180,7 @@ $$
 \qquad
 \mathbf{x}_a=
 \begin{bmatrix}\delta\mathbf{x}^{\mathsf T}&\mathbf{z}_I^{\mathsf T}\end{bmatrix}^{\mathsf T}.
-$$
+```
 
 The integral states remove steady-state position offset under constant disturbances. Full matrix construction is in [the controller design note](docs/controller.md).
 

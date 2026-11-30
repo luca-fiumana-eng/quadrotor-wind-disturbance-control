@@ -46,25 +46,31 @@ The author-supplied capture shows the inertial/rotor-response model:
 
 Source model: [reale_tot_continuos_inerzia.mdl](../models/simulink/reale_tot_continuos_inerzia.mdl). Four transfer-function blocks use the first-order form
 
-$$
+```math
 H_r(s)=\frac{\Omega_i(s)}{\Omega_{c,i}(s)}
 =\frac{1}{\tau s+1},
 \qquad \tau=0.05\ \mathrm{s}.
-$$
+```
 
 This is a rotor response approximation. It does not model motor electrical dynamics or rotor blade structural modes.
 
-## Thrust trim subsystem
+## Thrust trim geometry and Simulink subsystem
 
-The thrust-trim subsystem combines the thrust component required for the selected flight condition with the weight component:
+This crop isolates the aircraft and force vectors from the supplied thesis figure; the surrounding Word interface, page text, and caption are removed.
 
-![Original Simulink thrust trim subsystem from the thesis presentation](images/simulink_thrust_trim_subsystem.png)
+![Cropped thesis figure showing the drone and thrust-force vectors](images/thrust_vector_geometry.png)
 
-$$
+The thesis combines the horizontal thrust demand for the selected flight condition with the weight component:
+
+```math
 F_{T,0}=\sqrt{F_{T,n}^{\,2}+(mg)^2}.
-$$
+```
 
 The per-rotor trim thrust is then $T_0=F_{T,0}/4$. The corresponding rotor speed is obtained by interpolation in the APC 10×4.7 propeller table in the MATLAB scripts.
+
+The original block-level Simulink subsystem is retained below for comparison with the force diagram:
+
+![Original Simulink thrust trim subsystem from the thesis presentation](images/simulink_thrust_trim_subsystem.png)
 
 ## Source model inventory
 
