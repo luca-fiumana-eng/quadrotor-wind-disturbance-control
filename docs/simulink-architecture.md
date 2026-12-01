@@ -24,14 +24,7 @@ flowchart LR
 
 ## Continuous nonlinear model
 
-This capture from my presentation shows the main continuous plant, wind force and moment blocks, state feedback, and output signals:
-
-<p align="center">
-  <img src="images/thrust_vector_geometry.png"
-       alt="Drone e vettori delle forze"
-       width="800">
-</p>
-
+This capture from my presentation shows the main continuous plant, wind force and moment blocks, state feedback, and output signals.
 Source model: [reale_tot_continuos.mdl](../models/simulink/reale_tot_continuos.mdl). The capture is from slide 15 of my thesis presentation; labels and block layout are preserved from the source image.
 
 ## Discrete implementation
