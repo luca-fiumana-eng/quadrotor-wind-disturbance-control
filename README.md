@@ -2,6 +2,11 @@
 
 Technical archive of the four-rotor controller developed for wind-disturbance compensation and its later application to the Italdron Drake platform.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/luca-fiumana-eng/quadrotor-wind-disturbance-control/main/docs/images/4HSE.png" alt="Quadrotor Platform" width="35%" />
+  <img src="https://raw.githubusercontent.com/luca-fiumana-eng/quadrotor-wind-disturbance-control/main/docs/images/modello.png" alt="Digital Control Loop" width="60%" />
+</p>
+
 ## Project history and scope
 
 The academic baseline is a symmetric four-rotor quadcopter. The thesis develops a six-degree-of-freedom rigid-body model, linearizes it around hover and straight flight, and designs an LQR controller with position-error integral states and wind-disturbance compensation. I wrote the thesis under the supervision of Prof. Matteo Zanzi. The thesis was published in the University of Bologna's [AMS AlmaDL repository](https://amslaurea.unibo.it/id/eprint/7013/).
