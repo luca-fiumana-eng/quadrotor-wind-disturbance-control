@@ -1,6 +1,6 @@
 # Simulink architecture
 
-The supplied Simulink archive contains seven legacy models for the nonlinear plant, linearized plant, disturbance-aware controller, discrete implementation, and rotor-response variants. The images below are original screenshots from the thesis presentation or supplied model capture. Each is paired with the corresponding source model where the mapping is identifiable.
+The Simulink archive contains seven legacy models for the nonlinear plant, linearized plant, disturbance-aware controller, discrete implementation, and rotor-response variants. The images below are original screenshots from my thesis presentation or my model captures. Each is paired with the corresponding source model where the mapping is identifiable.
 
 ## Closed-loop signal flow
 
@@ -24,7 +24,7 @@ flowchart LR
 
 ## Continuous nonlinear model
 
-The supplied presentation capture shows the main continuous plant, wind force and moment blocks, state feedback, and output signals:
+This capture from my presentation shows the main continuous plant, wind force and moment blocks, state feedback, and output signals:
 
 <p align="center">
   <img src="images/thrust_vector_geometry.png"
@@ -32,7 +32,7 @@ The supplied presentation capture shows the main continuous plant, wind force an
        width="800">
 </p>
 
-Source model: [reale_tot_continuos.mdl](../models/simulink/reale_tot_continuos.mdl). The capture is from slide 15 of the supplied presentation; labels and block layout are preserved from the source image.
+Source model: [reale_tot_continuos.mdl](../models/simulink/reale_tot_continuos.mdl). The capture is from slide 15 of my thesis presentation; labels and block layout are preserved from the source image.
 
 ## Discrete implementation
 
@@ -40,11 +40,11 @@ This screenshot shows the discrete model variant, including the sample and hold 
 
 ![Original Simulink discrete model screenshot from the thesis presentation](images/simulink_discrete_model.png)
 
-Source model: [reale_tot_discrete_prova.mdl](../models/simulink/reale_tot_discrete_prova.mdl). The thesis describes a 0.01 s nominal plant step, a 0.02 s controller vector interval, and 0.2 s GPS sampling in the supplied initialization and implementation notes.
+Source model: [reale_tot_discrete_prova.mdl](../models/simulink/reale_tot_discrete_prova.mdl). The thesis describes a 0.01 s nominal plant step, a 0.02 s controller vector interval, and 0.2 s GPS sampling in the initialization and implementation notes.
 
 ## Rotor-response model
 
-The author-supplied capture shows the inertial/rotor-response model:
+This capture of my model shows the inertial/rotor-response model:
 
 ![Original Simulink model screenshot with rotor response](images/simulink_rotor_inertia_model.png)
 
@@ -60,7 +60,7 @@ This is a rotor response approximation. It does not model motor electrical dynam
 
 ## Thrust trim geometry and Simulink subsystem
 
-This crop isolates the aircraft and force vectors from the supplied thesis figure; the surrounding Word interface, page text, and caption are removed.
+This crop isolates the aircraft and force vectors from a figure of my thesis; the surrounding Word interface, page text, and caption are removed.
 
 <p align="center">
   <img src="images/thrust_vector_geometry.png"

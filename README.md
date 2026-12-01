@@ -4,11 +4,11 @@ Technical archive of the four-rotor controller developed for wind-disturbance co
 
 ## Project history and scope
 
-The academic baseline is a symmetric four-rotor quadcopter. The thesis develops a six-degree-of-freedom rigid-body model, linearizes it around hover and straight flight, and designs an LQR controller with position-error integral states and wind-disturbance compensation. Luca Fiumana authored the thesis under the supervision of Prof. Matteo Zanzi. The thesis was published in the University of Bologna's [AMS AlmaDL repository](https://amslaurea.unibo.it/id/eprint/7013/).
+The academic baseline is a symmetric four-rotor quadcopter. The thesis develops a six-degree-of-freedom rigid-body model, linearizes it around hover and straight flight, and designs an LQR controller with position-error integral states and wind-disturbance compensation. I wrote the thesis under the supervision of Prof. Matteo Zanzi. The thesis was published in the University of Bologna's [AMS AlmaDL repository](https://amslaurea.unibo.it/id/eprint/7013/).
 
 For Drake, only the vehicle-specific parameters were adapted to its characteristics (including mass, inertia tensor, geometry and attitude/reference configuration); the controller architecture, equations and control logic remained identical to those developed for the symmetric four-rotor quadcopter. The first Drake prototype used four rotors. The airframe also allows an optional coaxial eight-rotor arrangement for specific payload or mission requirements; that arrangement is outside the four-rotor controller model archived here.
 
-The supplied Simulink package is the symmetric four-rotor baseline. It does not contain a separate numerical Drake parameter file. The Drake adaptation is recorded here as project history; the exact Drake parameter set can be added when its source values are available.
+The Simulink package in this repository is the symmetric four-rotor baseline. It does not contain a separate numerical Drake parameter file: the Drake adaptation is recorded here as project history.
 
 ## Baseline model parameters
 
@@ -228,6 +228,6 @@ The files are legacy Simulink `.mdl` models and MATLAB `.m` scripts. Start with 
 ## Sources
 
 - Fiumana, Luca, *Progetto di una legge di controllo per la compensazione del vento in un quadricottero*, University of Bologna, thesis archive: [AMS AlmaDL](https://amslaurea.unibo.it/id/eprint/7013/).
-- Thesis presentation supplied by the author, used as a guide to the historical test scenarios and plots; it is not redistributed in this repository.
+- My thesis presentation, used as a guide to the historical test scenarios and plots; it is not redistributed in this repository.
 - Italdron, [“Italdron protagonista di Multirotor World con Drake”](https://www.italdron.com/it/news/italdron-protagonista-di-multirotor-world-con-drake/), historical company article.
 
