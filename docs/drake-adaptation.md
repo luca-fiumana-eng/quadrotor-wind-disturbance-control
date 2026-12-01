@@ -12,7 +12,7 @@ The first Drake prototype used four rotors. Drake can also be configured with ei
 | Mass | 1.307 kg | Drake-specific value not contained in the supplied Simulink archive |
 | Arm length / rotor geometry | 0.335 m, 45° | Drake-specific geometry values not contained in the supplied archive |
 | Inertia tensor | Diagonal thesis values | Drake-specific tensor substituted during application; numerical values not included in the supplied archive |
-| Control logic | LQR with wind compensation and position-integral augmentation | Retained unchanged, according to the project history supplied by the author |
+| Control logic | LQR with wind compensation and position-integral augmentation | Retained unchanged, according to my project history |
 
-This note records the adaptation at the level supported by the current materials. To make the Drake model numerically reproducible, add the actual parameter set used for the adaptation and its source (measurement, CAD mass-properties calculation, or test configuration). Do not substitute Drake values into the thesis baseline table above.
+This note records the adaptation at the level supported by the material in this repository. The numerical Drake parameter set is not included, so the Drake values are not substituted into the thesis baseline table above.
 
